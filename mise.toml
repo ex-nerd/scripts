@@ -1,0 +1,55 @@
+[env]
+_.path = ["./bin"]
+PYTHONPATH = "{{ config_root }}/src:${PYTHONPATH:-}"
+
+[tasks.install]
+description = "Install editable tool scripts via uv"
+run = "uv tool install --editable . --force"
+
+[tasks.uninstall]
+description = "Uninstall tool scripts via uv"
+run = "uv tool uninstall scripts"
+
+[tasks.clean]
+description = "Remove build and cache artifacts"
+run = [
+    "rm -rf .pytest_cache .ruff_cache .ty_cache build dist *.egg-info ",
+    "find . -type d -name __pycache__ -exec rm -rf {} \\+",
+]
+
+[tasks.format]
+description = "Format code"
+run = ["uv run ruff format .", "prettier -w '**.md'"]
+
+[tasks.lint]
+description = "Lint and auto-fix with Ruff"
+run = "uv run ruff check . --fix"
+
+[tasks.check]
+description = "Run static type checks with ty"
+run = "uv run ty check"
+
+[tasks.test]
+description = "Run test suite with pytest"
+run = "uv run pytest"
+
+[tasks.verify]
+description = "Run format check, lint, typecheck, and tests"
+run = [
+    { task = "clean" },
+    { task = "check" },
+    { task = "lint" },
+    { task = "format" },
+    { task = "test" },
+]
+
+[tools]
+uv = "latest"
+
+[bootstrap.packages]
+"brew:uv" = "latest"
+"brew:prettier" = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["python"]
+python.uv_venv_auto = "create|source"

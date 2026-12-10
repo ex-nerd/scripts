@@ -1,0 +1,62 @@
+[project]
+name = "scripts"
+version = "0.1.0"
+description = "Miscellaneous utility scripts and helpers to make my daily life easier/"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = ["pyyaml", "requests>=2.34.2", "pydantic>=2.14.4"]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["common", "apps", "noodle"]
+
+[dependency-groups]
+dev = ["pytest>=9.0.0", "ruff>=0.15.16", "ty>=0.0.44"]
+
+[tool.uv]
+package = true
+
+[project.scripts]
+jxl-create = "apps.jxl_create:main"
+tz-set = "apps.tz_set:main"
+jpg-share = "apps.jpg_share:main"
+heic-create = "apps.heic_create:main"
+png-create = "apps.png_create:main"
+xmp-create = "apps.xmp_create:main"
+xmp-sync = "apps.xmp_sync:main"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+exclude = [
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    ".vscode",
+]
+
+[tool.ruff.lint]
+preview = true
+select = ["E", "F", "W", "I", "B", "C4", "UP"]
+extend-select = [
+    # Catch micro (µ; U+00B5) vs mu (μ; U+03BC) because home assistant only uses mu
+    "RUF001",
+]
+ignore = [
+    "D203",
+    "D213",
+    # let the formatter decide which lines are too long
+    "E501",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
