@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "Miscellaneous utility scripts and helpers to make my daily life easier/"
 readme = "README.md"
 requires-python = ">=3.15"
-dependencies = ["pyyaml", "requests>=2.34.2", "pydantic>=2.14.4"]
+dependencies = [
+    "pyyaml",
+    "requests>=2.34.2",
+    "pydantic>=2.14.4",
+    "datamodel_code_generator",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14"]

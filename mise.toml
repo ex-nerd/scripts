@@ -4,7 +4,10 @@ PYTHONPATH = "{{ config_root }}/src:${PYTHONPATH:-}"
 
 [tasks.install]
 description = "Install editable tool scripts via uv"
-run = "uv tool install --editable . --force"
+run = [
+    "uv tool install --editable . --force",
+    "uv tool install datamodel-code-generator",
+]
 
 [tasks.uninstall]
 description = "Uninstall tool scripts via uv"
@@ -13,7 +16,7 @@ run = "uv tool uninstall scripts"
 [tasks.clean]
 description = "Remove build and cache artifacts"
 run = [
-    "rm -rf .pytest_cache .ruff_cache .ty_cache build dist *.egg-info ",
+    "rm -rf .*_cache build dist *.egg-info ",
     "find . -type d -name __pycache__ -exec rm -rf {} \\+",
 ]
 
@@ -43,8 +46,13 @@ run = [
     { task = "test" },
 ]
 
+[tasks.sync-noodle-sdk]
+description = "Detect Noodle server version, download OpenAPI spec, and regenerate models/methods"
+run = ["uv run tasks/sync_noodle_sdk.py", { task = "format" }]
+
 [tools]
 uv = "latest"
+"pypi:datamodel-code-generator" = "latest"
 
 [bootstrap.packages]
 "brew:uv" = "latest"

@@ -3,6 +3,9 @@
 This repository contains a bunch of miscellaneous utility scripts that I find
 useful in my daily life.
 
+It also contains an SDK for [OpenNoodle](https://opennoodle.de/), which you can
+read more about in [README.noodle.md](README.noodle.md)
+
 ## Shell helpers
 
 TBD. I still haven't ported any of my random shell scripts over to this repository.

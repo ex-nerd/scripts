@@ -1,3 +1,9 @@
+# Files specific to this repository
+.noodle-config.yml
+
+# OpenAPI generation
+.openapi_cache/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

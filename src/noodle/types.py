@@ -1,4 +1,6 @@
-from typing import TypedDict
+from typing import Literal, TypedDict
+
+SpaceRole = Literal["owner", "editor", "viewer"]
 
 
 class ServerConfig(TypedDict):
@@ -6,5 +8,4 @@ class ServerConfig(TypedDict):
     key: str
 
 
-# The top-level type mapping server names to their configs
-NoodleConfig = dict[str, ServerConfig]
+NoodleConfig = dict[Literal["default"] | str, ServerConfig]
